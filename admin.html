@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - EarnStream</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <div class="animated-bg">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <div class="admin-container">
+        <div class="admin-sidebar">
+            <div class="admin-logo">
+                <i class="fas fa-stream"></i>
+                <span>Admin Panel</span>
+            </div>
+            <div class="admin-menu">
+                <a href="#" class="admin-menu-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="admin-menu-item" data-section="videos">
+                    <i class="fas fa-video"></i>
+                    <span>Manage Videos</span>
+                </a>
+                <a href="#" class="admin-menu-item" data-section="withdrawals">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Withdrawals</span>
+                </a>
+                <a href="#" class="admin-menu-item" data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+            </div>
+            <button id="adminLogoutBtn" class="admin-logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+
+        <div class="admin-content">
+            <div class="admin-header">
+                <h1 id="adminSectionTitle">Dashboard</h1>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div class="admin-section active" id="dashboard-section">
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Users</h3>
+                            <div class="stat-value" id="totalUsers">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Videos</h3>
+                            <div class="stat-value" id="totalVideos">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Earnings</h3>
+                            <div class="stat-value" id="totalEarnings">KSh 0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Withdrawn</h3>
+                            <div class="stat-value" id="totalWithdrawn">KSh 0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Videos Section -->
+            <div class="admin-section" id="videos-section">
+                <div class="upload-section glass-card">
+                    <h2>Upload New Video</h2>
+                    <form id="uploadVideoForm" enctype="multipart/form-data">
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-heading"></i>
+                            </div>
+                            <div class="input-field">
+                                <input type="text" id="videoTitle" required>
+                                <label>Video Title</label>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-align-left"></i>
+                            </div>
+                            <div class="input-field">
+                                <textarea id="videoDescription" rows="3"></textarea>
+                                <label>Description</label>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-file-video"></i>
+                            </div>
+                            <div class="input-field">
+                                <input type="file" id="videoFile" accept="video/*" required>
+                                <label>Video File (MP4)</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-upload"></i>
+                            Upload Video
+                        </button>
+                    </form>
+                </div>
+
+                <div class="videos-list-section glass-card">
+                    <h2>All Videos</h2>
+                    <div id="videosList" class="videos-admin-list">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Loading videos...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Withdrawals Section -->
+            <div class="admin-section" id="withdrawals-section">
+                <div class="glass-card">
+                    <h2>Pending Withdrawals</h2>
+                    <div id="pendingWithdrawals" class="withdrawals-list">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Loading withdrawals...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div class="admin-section" id="users-section">
+                <div class="glass-card">
+                    <h2>All Users</h2>
+                    <div id="usersList" class="users-list">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Loading users...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

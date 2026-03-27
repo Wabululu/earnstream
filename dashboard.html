@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EarnStream</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <div class="animated-bg">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-stream"></i>
+                <span>EarnStream</span>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item active" data-tab="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-tab="videos">
+                <i class="fas fa-video"></i>
+                <span>Watch Videos</span>
+            </a>
+            <a href="#" class="menu-item" data-tab="earnings">
+                <i class="fas fa-chart-line"></i>
+                <span>Earnings</span>
+            </a>
+            <a href="#" class="menu-item" data-tab="withdraw">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>Withdraw</span>
+            </a>
+            <a href="#" class="menu-item" data-tab="history">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <h4 id="userName">Loading...</h4>
+                    <p id="userEmail">Loading...</p>
+                </div>
+            </div>
+            <button id="logoutBtn" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="page-title" id="pageTitle">Dashboard</div>
+        </div>
+
+        <div class="content-area">
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="dashboard-tab">
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Current Balance</h3>
+                            <div class="stat-value" id="balance">KSh 0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Earned</h3>
+                            <div class="stat-value" id="totalEarned">KSh 0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Your Level</h3>
+                            <div class="stat-value" id="level">Level 1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-section glass-card">
+                    <h3>Today's Progress</h3>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Daily Videos</span>
+                            <span id="progressText">0/0</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                        <div class="earnings-potential">
+                            <i class="fas fa-clock"></i>
+                            <span>Potential earnings today: </span>
+                            <strong id="potentialEarnings">KSh 0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity glass-card">
+                    <h3>Recent Earnings</h3>
+                    <div id="earningsList" class="activity-list">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Loading...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Videos Tab -->
+            <div class="tab-content" id="videos-tab">
+                <div class="videos-section">
+                    <h2>Available Videos</h2>
+                    <div id="videosList" class="videos-grid">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Loading videos...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Earnings Tab -->
+            <div class="tab-content" id="earnings-tab">
+                <div class="earnings-section glass-card">
+                    <h2>Earnings History</h2>
+                    <div id="fullEarningsList" class="earnings-table">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Loading earnings...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Withdraw Tab -->
+            <div class="tab-content" id="withdraw-tab">
+                <div class="withdraw-section glass-card">
+                    <h2>Withdraw Funds</h2>
+                    <div class="withdraw-info">
+                        <div class="info-box">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Minimum withdrawal amount is <strong>KSh 200</strong></p>
+                        </div>
+                        <div class="balance-info">
+                            <span>Available Balance:</span>
+                            <strong id="withdrawBalance">KSh 0</strong>
+                        </div>
+                    </div>
+                    <form id="withdrawForm" class="withdraw-form">
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-money-bill"></i>
+                            </div>
+                            <div class="input-field">
+                                <input type="number" id="withdrawAmount" min="200" step="100" required>
+                                <label>Amount (KSh)</label>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="input-field">
+                                <input type="tel" id="withdrawPhone" placeholder="2547XXXXXXXX" required>
+                                <label>M-Pesa Phone Number</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-paper-plane"></i>
+                            Request Withdrawal
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-content" id="history-tab">
+                <div class="history-section glass-card">
+                    <h2>Withdrawal History</h2>
+                    <div id="withdrawalsList" class="withdrawals-table">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Loading history...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3 id="modalVideoTitle"></h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <video id="videoPlayer" controls>
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="watch-info">
+                    <div id="watchTimer" class="timer"></div>
+                    <div class="earning-info">
+                        <i class="fas fa-coins"></i>
+                        <span>Earn: </span>
+                        <strong id="earningAmount">KSh 0</strong>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="confirmWatchBtn" class="btn btn-primary" disabled>
+                        <i class="fas fa-check-circle"></i>
+                        Watch & Earn
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

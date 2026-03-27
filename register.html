@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - EarnStream</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="animated-bg">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card glass-card">
+            <div class="auth-header">
+                <a href="index.html" class="back-home">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </a>
+                <div class="auth-logo">
+                    <i class="fas fa-stream"></i>
+                    <span>EarnStream</span>
+                </div>
+                <h1>Create Account</h1>
+                <p class="auth-subtitle">Join EarnStream and start earning today</p>
+            </div>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="input-field">
+                        <input type="text" id="name" name="name" required>
+                        <label>Full Name</label>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="input-field">
+                        <input type="email" id="email" name="email" required>
+                        <label>Email Address</label>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="input-field">
+                        <input type="tel" id="phone" name="phone" placeholder="2547XXXXXXXX" required>
+                        <label>Phone Number (M-Pesa)</label>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="input-field">
+                        <input type="password" id="password" name="password" required>
+                        <label>Password</label>
+                    </div>
+                    <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="input-field">
+                        <select id="level" name="level" required>
+                            <option value="">Select your level</option>
+                            <option value="1">Level 1 - KSh 1,800 (Earn KSh 15/video)</option>
+                            <option value="2">Level 2 - KSh 2,400 (Earn KSh 25/video)</option>
+                            <option value="3">Level 3 - KSh 3,500 (Earn KSh 40/video)</option>
+                        </select>
+                        <label>Choose Level</label>
+                    </div>
+                </div>
+                
+                <div class="level-info" id="levelInfo">
+                    <!-- Level info will be displayed here -->
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-user-plus"></i>
+                    Register Account
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html">Login here</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
